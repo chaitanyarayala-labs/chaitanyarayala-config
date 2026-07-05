@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekly Meal Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Weekly Meal Planner</h1>
+      <p class="subtitle">
+        Cook, prep &amp; eat plan &middot; inspired by
+        <a href="https://www.youtube.com/@thedoctorskitchen" target="_blank" rel="noopener">The Doctor's Kitchen</a>
+      </p>
+    </div>
+    <div class="week-nav">
+      <button id="prev-week" title="Previous week">&larr;</button>
+      <input type="date" id="week-picker" />
+      <button id="next-week" title="Next week">&rarr;</button>
+      <button id="add-meal-btn" class="primary">+ Add meal</button>
+    </div>
+  </header>
+
+  <main id="grid" class="grid"></main>
+
+  <dialog id="meal-dialog">
+    <form id="meal-form" method="dialog">
+      <h2 id="dialog-title">Add meal</h2>
+      <input type="hidden" id="meal-id" />
+
+      <label>
+        Day
+        <select id="field-day" required></select>
+      </label>
+
+      <label>
+        Meal
+        <select id="field-meal-type" required></select>
+      </label>
+
+      <label>
+        Dish name
+        <input type="text" id="field-dish-name" required maxlength="200" />
+      </label>
+
+      <label>
+        Description
+        <textarea id="field-description" rows="2" maxlength="500"></textarea>
+      </label>
+
+      <label>
+        Protein / category
+        <select id="field-protein"></select>
+      </label>
+
+      <label>
+        Recipe video URL
+        <input type="url" id="field-youtube" placeholder="https://youtu.be/..." />
+      </label>
+
+      <div class="dialog-actions">
+        <button type="button" id="cancel-btn">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
